@@ -30,6 +30,7 @@
     element('coordinator-address').textContent =
       view.coordinatorAddress ?? 'Not running';
     element('ca-file').textContent = view.caFile ?? 'Not created yet';
+    element('remove').hidden = !view.removable;
   }
 
   // Runs command, then says done and shows the settings again, or says
@@ -69,6 +70,7 @@
     'show_peer_token',
     'show_browser_password',
     'change_browser_password',
+    'remove_app',
   ]) {
     element(command.replaceAll('_', '-')).addEventListener('click', () =>
       run(command),

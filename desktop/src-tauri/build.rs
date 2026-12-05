@@ -18,6 +18,7 @@ const COMMANDS: &[&str] = &[
     "show_peer_token",
     "show_browser_password",
     "change_browser_password",
+    "remove_app",
     "read_welcome",
     "keep_credentials",
 ];
