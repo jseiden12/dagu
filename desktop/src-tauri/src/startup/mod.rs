@@ -144,6 +144,9 @@ fn start(app: &AppHandle) -> Result<(), String> {
     }
     // The background service runs the recorded profile once the OS service
     // manager starts its host.
+    #[cfg(windows)]
+    service::task::ensure()
+        .map_err(|err| format!("Cannot register the Dagu Desktop service: {err}"))?;
     tray::poll_now(app);
     let username = bind_desktop_user(app, &desktop, &locator);
     if let Candidate::Imported { report, .. } = candidate {

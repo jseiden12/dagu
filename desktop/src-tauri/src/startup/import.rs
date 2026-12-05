@@ -202,11 +202,11 @@ impl Report {
     }
 }
 
-/// Returns the `dagu` that the app bundles, beside its executable.
+/// Returns the `dagu` that the app bundles.
 fn bundled_dagu() -> Result<PathBuf, String> {
     let executable = std::env::current_exe()
         .map_err(|err| format!("Cannot find the Dagu Desktop executable: {err}"))?;
-    Ok(executable.with_file_name(format!("dagu{}", std::env::consts::EXE_SUFFIX)))
+    Ok(service::bundled_dagu(&executable))
 }
 
 /// Runs `dagu desktop report` with env as its whole environment, and with
